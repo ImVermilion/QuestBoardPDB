@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&family=Special+Elite&display=swap');
+
+body {
+    background: #120a07;
+    margin: 0;
+    font-family: 'Special Elite', serif;
+    color: #3e2723;
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.board-title {
+    font-family: 'MedievalSharp', cursive;
+    color: #d4a373;
+    font-size: clamp(2rem, 8vw, 4rem);
+    text-shadow: 4px 4px 0px #000;
+    margin-bottom: 20px;
+}
+
+.wood-board {
+    background: #3e2723 url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+    width: 100%;
+    max-width: 1000px;
+    min-height: 600px;
+    border: 15px solid #26140f;
+    box-shadow: inset 0 0 100px #000, 0 20px 50px #000;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 180px);
+    justify-content: center;
+    gap: 30px;
+}
+
+.mision-thumb {
+    background: #f4e4bc url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    width: 180px;
+    height: 240px;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid #d4a373;
+    box-shadow: 3px 5px 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.mision-thumb::before {
+    content: ""; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; background: #8b0000; border-radius: 50%; box-shadow: 0 2px 2px #000;
+}
+
+.mision-thumb h3 { font-size: 0.9rem; margin: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.mision-thumb .recompensa { font-size: 0.8rem; font-weight: bold; color: #5d4037; }
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.paper-detail {
+    background: #f4e4bc url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border: 1px solid #d4a373;
+    box-shadow: 0 0 50px #000;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.aceptado {
+    color: #2e7d32 !important;
+    font-weight: bold;
+    background: rgba(46, 125, 50, 0.1);
+    border-radius: 4px;
+}
+
+.top-nav { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 3000; }
+.nav-icon {
+    width: 40px; height: 40px; background: #26140f; border: 2px solid #d4a373;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 10px #000; color: #f4e4bc;
+}
+
+.admin-drawer {
+    display: none; background: #26140f; padding: 20px; width: 100%; max-width: 1000px;
+    border: 2px solid #d4a373; margin-bottom: 20px; box-sizing: border-box;
+}
+
+.rpg-button {
+    background: #3e2723; color: #f4e4bc; border: 1px solid #d4a373;
+    padding: 10px; font-family: 'MedievalSharp'; cursor: pointer; width: 100%;
+}
+
+input, textarea {
+    width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #d4a373;
+    background: #f4e4bc; font-family: 'Special Elite'; box-sizing: border-box;
+}
+
+.btn-delete-tool { position: absolute; top: 5px; left: 5px; color: #8b0000; cursor: pointer; font-size: 14px; }
+.btn-edit-tool { position: absolute; top: 5px; right: 5px; cursor: pointer; font-size: 14px; }
+
+ul { padding-left: 20px; }
+li { margin-bottom: 10px; }
+
+/* Sellos de Lacre según dificultad */
+.sello {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    transform: rotate(15deg);
+}
+.sello-1 { background: #cd7f32; border: 2px solid #8b4513; } /* Bronce */
+.sello-2 { background: #c0c0c0; border: 2px solid #7f7f7f; } /* Plata */
+.sello-3 { background: #ffd700; border: 2px solid #b8860b; } /* Oro */
+
+/* Imagen del anuncio */
+.mision-img-preview {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    filter: sepia(0.8) contrast(1.2); /* Efecto dibujo antiguo */
+    border: 1px solid rgba(0,0,0,0.2);
+    margin-top: 5px;
+}
+
+/* Categoría */
+.categoria-tag {
+    font-size: 0.7rem;
+    background: rgba(0,0,0,0.1);
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+/* Ajuste del modal para la imagen grande */
+.img-detalle {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    filter: sepia(0.5);
+    border: 5px solid #3e2723;
+    margin-bottom: 20px;
+}
+
+/* Ajustes para el panel de Admin con los nuevos campos */
+.admin-drawer {
+    display: none;
+    background: #26140f;
+    padding: 25px;
+    width: 100%;
+    max-width: 600px; /* Lo hacemos más estrecho y centrado */
+    border: 5px solid #d4a373;
+    margin: 0 auto 30px auto;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px #000;
+}
+
+.admin-selects {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.admin-selects select {
+    flex: 1;
+    padding: 10px;
+    background: #f4e4bc;
+    border: 1px solid #3e2723;
+    font-family: 'Special Elite', cursive;
+    cursor: pointer;
+}
+
+/* Estilo para las imágenes en las misiones */
+.mision-img-preview {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    margin: 10px 0;
+    border: 1px solid rgba(0,0,0,0.2);
+    filter: sepia(1) contrast(1.2) brightness(0.9); /* Efecto dibujo viejo */
+}
+
+.img-detalle {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3e2723;
+    filter: sepia(0.5);
+}

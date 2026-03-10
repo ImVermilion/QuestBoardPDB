@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablón de Anuncios del Gremio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div id="admin-tools-trigger" class="nav-icon" onclick="toggleAdminPanel()" style="display:none;" title="Herramientas de Escriba">⚙️</div>
+        <div id="login-trigger" class="nav-icon" onclick="mostrarModalAuth()" title="Acceso al Gremio">🛡️</div>
+        <div id="logout-trigger" class="nav-icon" onclick="cerrarSesion()" style="display:none;" title="Salir del Gremio">🚪</div>
+    </nav>
+
+    <div class="main-wrapper">
+        <h1 class="board-title">Tablón de Anuncios</h1>
+
+        <div id="admin-panel" class="admin-drawer">
+            <h3 id="admin-panel-title">Nueva Misión</h3>
+            
+            <input type="text" id="add-titulo" placeholder="Título del anuncio...">
+            <textarea id="add-desc" placeholder="Escribe aquí los detalles de la misión..."></textarea>
+            <input type="text" id="add-recompensa" placeholder="Recompensa (ej: 500 Monedas de Oro)...">
+            <input type="text" id="add-imagen" placeholder="URL de la imagen del bando (Opcional)...">
+            
+            <div class="admin-selects">
+                <select id="add-dificultad">
+                    <option value="1">Dificultad: Bronce</option>
+                    <option value="2">Dificultad: Plata</option>
+                    <option value="3">Dificultad: Oro</option>
+                </select>
+                
+                <select id="add-categoria">
+                    <option value="⚔️ Combate">⚔️ Combate</option>
+                    <option value="🔍 Investigación">🔍 Investigación</option>
+                    <option value="📦 Escolta">📦 Escolta</option>
+                    <option value="🌿 Recolección">🌿 Recolección</option>
+                    <option value="📜 Recado">📜 Recado</option>
+                </select>
+            </div>
+            
+            <button class="rpg-button" onclick="crearMisionDB()">Publicar en el Tablón</button>
+            <p style="color: #888; font-size: 0.7rem; margin-top: 10px;">* Si estás editando, los cambios sobrescribirán el bando actual.</p>
+        </div>
+
+        <div class="wood-board" id="tablon">
+            </div>
+    </div>
+
+    <div id="modal-container" class="overlay" onclick="if(event.target == this) cerrarMision()">
+        <div class="paper-detail" id="detalle-mision">
+            </div>
+    </div>
+
+    <div id="modal-auth" class="overlay" onclick="if(event.target == this) cerrarModalAuth()">
+        <div class="paper-detail auth-box">
+            <h2 style="font-family: 'MedievalSharp', cursive; border-bottom: 1px solid #333; margin-bottom: 20px;">Acceso al Gremio</h2>
+            
+            <div class="auth-form">
+                <input type="text" id="auth-user" placeholder="Nombre de usuario...">
+                <input type="password" id="auth-pass" placeholder="Contraseña secreta...">
+                
+                <div class="auth-buttons">
+                    <button class="rpg-button" onclick="authAccion('login')">Entrar</button>
+                    <button class="rpg-button" style="background:none; border: 1px solid #3e2723; color:#3e2723; margin-top: 10px;" onclick="authAccion('signup')">Registrar Nueva Cuenta</button>
+                </div>
+            </div>
+            
+            <p onclick="cerrarModalAuth()" style="cursor:pointer; margin-top:20px; font-size:0.8rem; color:#888; text-decoration: underline;">Cerrar ventana</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
